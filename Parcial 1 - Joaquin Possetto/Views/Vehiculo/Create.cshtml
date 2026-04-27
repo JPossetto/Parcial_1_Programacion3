@@ -1,0 +1,54 @@
+﻿@model Parcial_1___Joaquin_Possetto.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Registrar Vehiculo";
+}
+
+<div class="form-container">
+    <h1>Registrar Vehiculo</h1>
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="campo">
+            <label asp-for="Patente">Patente</label>
+            <input asp-for="Patente" class="input-texto" />
+            <span asp-validation-for="Patente" class="text-danger"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="TipoVehiculo">Tipo de vehiculo</label>
+            <select asp-for="TipoVehiculo" class="input-texto">
+                <option value="">-- Seleccionar --</option>
+                <option value="Auto">Auto</option>
+                <option value="Moto">Moto</option>
+                <option value="Camioneta">Camioneta</option>
+            </select>
+            <span asp-validation-for="TipoVehiculo" class="text-danger"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Anio">Año</label>
+            <input asp-for="Anio" type="number" class="input-texto" />
+            <span asp-validation-for="Anio" class="text-danger"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="NombreDuenio">Nombre del dueño</label>
+            <input asp-for="NombreDuenio" class="input-texto" />
+            <span asp-validation-for="NombreDuenio" class="text-danger"></span>
+        </div>
+
+        <div class="campo">
+            <input type="submit" value="Guardar" class="btn-guardar" />
+        </div>
+    </form>
+
+    <a asp-action="Index">Volver al listado</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

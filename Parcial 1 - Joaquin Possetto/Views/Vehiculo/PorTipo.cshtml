@@ -1,0 +1,34 @@
+﻿@model IEnumerable<Parcial_1___Joaquin_Possetto.Models.VehiculosPorTipoDTO>
+
+@{
+    ViewData["Title"] = "Vehiculos por Tipo";
+}
+
+<h1>Cantidad de vehiculos por tipo</h1>
+
+<p><a asp-action="Index">Volver al listado</a></p>
+
+@if (!Model.Any())
+{
+    <p>No hay vehiculos registrados aun.</p>
+}
+else
+{
+    <table class="tabla-vehiculos">
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Tipo</td>
+                    <td>@item.Cantidad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

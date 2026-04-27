@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Parcial_1___Joaquin_Possetto.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Listado de Vehiculos";
+}
+
+<h1>Listado de Vehiculos</h1>
+
+<p>
+    <a asp-action="Create">Registrar nuevo vehiculo</a> |
+    <a asp-action="PorTipo">Ver cantidad por tipo</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No hay vehiculos registrados aun.</p>
+}
+else
+{
+    <table class="tabla-vehiculos">
+        <thead>
+            <tr>
+                <th>Patente</th>
+                <th>Tipo</th>
+                <th>Año</th>
+                <th>Dueño</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Patente</td>
+                    <td>@item.TipoVehiculo</td>
+                    <td>@item.Anio</td>
+                    <td>@item.NombreDuenio</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
